@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="ccw-token" content="__CCW_TOKEN__">
+  <title>claude-code-wrap</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/hljs-light.min.css" media="(prefers-color-scheme: light)">
+  <link rel="stylesheet" href="/vendor/hljs-dark.min.css" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Pastas e tarefas">
+      <header class="brand">
+        <span class="brand-mark" aria-hidden="true">›_</span>
+        <span class="brand-name">claude-code-wrap</span>
+        <button class="icon-btn" id="btn-settings" title="Configurações" aria-label="Configurações">⚙</button>
+      </header>
+
+      <form class="add-folder" id="form-add-folder" autocomplete="off" hidden>
+        <label for="input-folder" class="label">Caminho absoluto da pasta</label>
+        <input id="input-folder" type="text" spellcheck="false" placeholder="C:\projetos\app  ou  /home/voce/app">
+        <div class="row">
+          <button type="submit" class="btn btn-primary">Adicionar</button>
+          <button type="button" class="btn" id="btn-cancel-folder">Cancelar</button>
+        </div>
+        <p class="form-error" id="folder-error" role="alert"></p>
+      </form>
+
+      <nav class="folders" id="folders"></nav>
+
+      <footer class="sidebar-foot">
+        <button class="btn btn-ghost btn-block" id="btn-add-folder">+ pasta</button>
+      </footer>
+    </aside>
+
+    <main class="main">
+      <header class="topbar" id="topbar" hidden>
+        <div class="topbar-title">
+          <h1 id="task-title" title="Clique para renomear" tabindex="0"></h1>
+          <p class="topbar-path" id="task-path"></p>
+        </div>
+        <span class="badge" id="mode-badge"></span>
+        <button class="icon-btn" id="btn-folder-settings" title="Configurações da pasta" aria-label="Configurações da pasta">⚙</button>
+        <button class="icon-btn danger" id="btn-delete-task" title="Excluir tarefa" aria-label="Excluir tarefa">🗑</button>
+      </header>
+
+      <section class="messages" id="messages" aria-live="polite"></section>
+
+      <div class="empty" id="empty">
+        <div class="empty-card">
+          <p class="empty-kicker">claude-code-wrap</p>
+          <h2>Claude Code, numa janela de chat.</h2>
+          <ol>
+            <li>Adicione a pasta do projeto em <strong>+ pasta</strong>.</li>
+            <li>Crie uma tarefa com <strong>+ tarefa</strong>.</li>
+            <li>Escreva o que precisa. Permissões e perguntas aparecem aqui no chat.</li>
+          </ol>
+        </div>
+      </div>
+
+      <form class="composer" id="composer" hidden>
+        <textarea id="input-message" rows="1" placeholder="Mensagem para o Claude…  (Enter envia, Shift+Enter quebra linha)"></textarea>
+        <button type="submit" class="btn btn-primary" id="btn-send">Enviar</button>
+        <button type="button" class="btn btn-stop" id="btn-stop" hidden>■ Parar</button>
+      </form>
+    </main>
+  </div>
+
+  <dialog id="dlg-folder" class="dialog">
+    <form method="dialog" id="form-folder-settings">
+      <h2>Configurações da pasta</h2>
+      <p class="dialog-sub" id="dlg-folder-path"></p>
+      <label class="label" for="sel-mode">Modo de permissão</label>
+      <select id="sel-mode">
+        <option value="auto">auto — decide sozinho o que é seguro, pergunta o resto (padrão)</option>
+        <option value="acceptEdits">acceptEdits — aceita edições de arquivos, pergunta comandos</option>
+        <option value="manual">manual — pergunta antes de cada ferramenta</option>
+        <option value="plan">plan — só planeja, não altera nada</option>
+      </select>
+      <label class="danger-box">
+        <input type="checkbox" id="chk-bypass">
+        <span>
+          <strong>Bypass total (--dangerously-skip-permissions)</strong><br>
+          O Claude poderá executar qualquer comando e alterar/apagar qualquer arquivo sem perguntar.
+          Use só em pasta isolada e descartável.
+        </span>
+      </label>
+      <div class="row end">
+        <button value="cancel" class="btn">Cancelar</button>
+        <button value="save" class="btn btn-primary" id="btn-save-folder">Salvar</button>
+      </div>
+      <hr>
+      <button type="button" class="btn btn-ghost danger" id="btn-remove-folder">Remover pasta da lista</button>
+      <p class="hint">Remove a pasta e o histórico das tarefas do app. Nenhum arquivo do projeto é apagado.</p>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-settings" class="dialog">
+    <form method="dialog" id="form-settings">
+      <h2>Configurações</h2>
+      <label class="label" for="input-claude-bin">Caminho do Claude Code CLI</label>
+      <input id="input-claude-bin" type="text" spellcheck="false" placeholder="claude">
+      <p class="hint" id="claude-resolved"></p>
+      <div class="row end">
+        <button value="cancel" class="btn">Cancelar</button>
+        <button value="save" class="btn btn-primary">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/vendor/marked.umd.js"></script>
+  <script src="/vendor/purify.min.js"></script>
+  <script src="/vendor/highlight.min.js"></script>
+  <script src="/diff.js"></script>
+  <script src="/render.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
