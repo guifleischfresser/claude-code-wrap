@@ -6,7 +6,18 @@ const os = require('node:os');
 const path = require('node:path');
 const { Store, DEFAULT_TITLE } = require('../src/store');
 
-const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'ccw-store-'));
+const created = [];
+const mk = (prefix) => {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), prefix));
+  created.push(d);
+  return d;
+};
+const tmp = () => mk('ccw-store-');
+test.after(() => {
+  for (const d of created) {
+    try { fs.rmSync(d, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); } catch { /* limpeza best-effort */ }
+  }
+});
 
 test('pastas, tarefas e histórico persistem entre instâncias', () => {
   const dir = tmp();
@@ -35,7 +46,7 @@ test('pastas, tarefas e histórico persistem entre instâncias', () => {
 
 test('remover pasta apaga tarefas do app, nunca a pasta do projeto', () => {
   const dir = tmp();
-  const project = fs.mkdtempSync(path.join(os.tmpdir(), 'ccw-proj-'));
+  const project = mk('ccw-proj-');
   fs.writeFileSync(path.join(project, 'keep.txt'), 'x');
   const s = new Store({ dataDir: dir, debounceMs: 0 });
   const f = s.addFolder(project);

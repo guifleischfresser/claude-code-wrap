@@ -99,7 +99,12 @@ async function setup(t) {
   const env = { ...process.env, CLAUDE_BIN: FAKE_BIN, FAKE_CLAUDE_LOG: logFile };
   const app = createApp({ dataDir, env });
   await app.listen(0);
-  t.after(() => app.close());
+  t.after(async () => {
+    await app.close();
+    for (const d of [dataDir, project]) {
+      try { fs.rmSync(d, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); } catch { /* limpeza best-effort */ }
+    }
+  });
   const folder = (await request(app, 'POST', '/api/folders', { body: { path: project } })).json;
   const task = (await request(app, 'POST', `/api/folders/${folder.id}/tasks`, { body: {} })).json;
   return { app, dataDir, project, logFile, folder, task };
