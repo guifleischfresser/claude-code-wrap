@@ -1,11 +1,33 @@
 {
   "name": "claude-code-wrap",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "Local web chat UI that wraps Claude Code CLI",
   "license": "MIT",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "start": "node -e \"console.log('em construção')\""
+    "start": "node bin/ccw.js",
+    "lint": "eslint .",
+    "test": "node scripts/run-tests.js",
+    "vendor": "node scripts/vendor.js --verbose",
+    "postinstall": "node scripts/vendor.js"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "@highlightjs/cdn-assets": "^11.12.0",
+    "dompurify": "^3.4.17",
+    "marked": "^18.1.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^17.13.0"
+  },
+  "main": "src/server.js",
+  "bin": {
+    "claude-code-wrap": "bin/ccw.js"
   }
 }
