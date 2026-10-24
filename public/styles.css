@@ -83,6 +83,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .sidebar-foot { padding: 10px; border-top: 1px solid var(--line); }
 
 .folder { margin-bottom: 8px; animation: rise .35s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 45ms); }
+.folders.no-anim .folder { animation: none; }
 .folder-head { display: flex; align-items: center; gap: 2px; }
 .folder-toggle {
   flex: 1; display: flex; align-items: center; gap: 6px; min-width: 0;

@@ -5,7 +5,9 @@ organizada por pasta. Cada projeto é uma pasta do disco, e dentro dela ficam as
 (conversas). As respostas aparecem em tempo real, com markdown, código colorido, diffs das
 edições e saída dos comandos. Pedidos de permissão e perguntas do Claude viram botões no chat.
 
-![screenshot](docs/screenshots/chat.png)
+![Chat com edição e diff](docs/screenshots/11-edit-diff-code.png)
+
+Mais capturas (feitas com o Claude Code real) em [`docs/screenshots/`](docs/screenshots/): pedido de permissão, pergunta do Claude, configurações da pasta, tema claro.
 
 ## Requisitos
 

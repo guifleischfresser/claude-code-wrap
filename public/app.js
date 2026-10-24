@@ -62,9 +62,13 @@
     refreshTimer = setTimeout(refresh, 80);
   }
 
+  var sidebarRendered = false;
   function renderSidebar() {
     var nav = $('folders');
     nav.textContent = '';
+    // Anima só na primeira renderização; re-renderizações (eventos de estado) não piscam.
+    nav.classList.toggle('no-anim', sidebarRendered);
+    sidebarRendered = true;
     if (!state.folders.length) {
       var p = document.createElement('p');
       p.className = 'sidebar-empty';
