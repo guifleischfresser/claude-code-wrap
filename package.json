@@ -1,0 +1,11 @@
+{
+  "name": "claude-code-wrap",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Local web chat UI that wraps Claude Code CLI",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node -e \"console.log('em construção')\""
+  }
+}
