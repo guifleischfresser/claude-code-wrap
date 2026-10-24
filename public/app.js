@@ -178,6 +178,7 @@
     current.taskId = found ? taskId : null;
     current.folderId = found ? found.folder.id : null;
     if (found) localStorage.setItem('ccw.lastTask', taskId); else localStorage.removeItem('ccw.lastTask');
+    history.replaceState(null, '', found ? '#/t/' + taskId : location.pathname);
     renderer.clear();
     setRunning(false);
     renderSidebar();
@@ -365,8 +366,14 @@
     };
   }
 
+  window.addEventListener('hashchange', function () {
+    var h = /^#\/t\/([\w-]+)$/.exec(location.hash);
+    if (h && h[1] !== current.taskId && findTask(h[1])) selectTask(h[1]);
+  });
+
   refresh().then(function () {
-    var last = localStorage.getItem('ccw.lastTask');
+    var m = /^#\/t\/([\w-]+)$/.exec(location.hash);
+    var last = m ? m[1] : localStorage.getItem('ccw.lastTask');
     if (last && findTask(last)) selectTask(last);
     else renderTopbar();
     connectGlobal();
